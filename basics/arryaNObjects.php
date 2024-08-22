@@ -79,6 +79,22 @@
         foreach($fruits as $value){
             echo $value. "<br>";
         }
+
+        echo "<h1>Array Methods</h1>";
+        //array_splice method        
+        array_splice($fruits, 1, 2);
+        foreach($fruits as $value){
+            echo $value. "<br>";
+        }//deletes element starting from index 1 and deletes 2 elements.
+
+        //array_shift
+        array_shift($fruits);//deletes first array element;
+        foreach($fruits as $value){
+            echo $value. "<br>";
+        }
+
+        //go through w3 documentation for further array methods queries.
         ?>  
+
 </body>
 </html>
