@@ -26,8 +26,9 @@
         <br>
         <button>Calculate</button>
     </form>
-
+    
     <?php
+            $result=0;
         if($_SERVER['REQUEST_METHOD']=='POST'){
                 $num1=$_POST['num1'];
                 $num2=$_POST['num2'];
@@ -45,7 +46,6 @@
                 }
                 //calculate if no errors
                 if(!$errors){
-                    $result=0;
                     switch($operator){
                         case 'add':
                             $result=$num1+$num2;
@@ -72,5 +72,14 @@
         }
             
     ?>
+
+        <!-- You can use php directly inside html as such too -->
+    <!-- <p class="calc-result"> -->
+        <?php
+        // if($result){
+        //     echo "Result: $result";
+        // }
+        // ?>
+    <!-- </p> -->
 </body>
 </html>
