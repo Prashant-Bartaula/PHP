@@ -50,6 +50,20 @@
         button:hover{
             background-color:lightgreen;
         }
+        #flag{
+            position:absolute;
+            top:20px;
+            left:50%;
+            transform:translateX(-50%);
+            background:white;
+            padding: 5px 10px;
+            border-radius:5px;
+            box-shadow: 0 0 10px rgb(0,0,0,.5);
+            display:none;
+        }
+        #flag.show{
+            display:block;
+        }
 
     </style>
 </head>
@@ -63,10 +77,29 @@
         <button type='submit'>Submit</button>
     </form>
     <?php 
-        $email=$_POST['email'];
-        $password=$_POST['password'];
-
-        $sql='INSERT INTO registrationform'
+        $result='';
+        if($_SERVER['REQUEST_METHOD']=='POST'){
+            $email=$_POST['email'];
+            $password=$_POST['password'];
+            $hashPassword=password_hash($password, PASSWORD_DEFAULT);
+    
+            $sql="INSERT INTO registrationform (email, password) VALUES ('$email', '$hashPassword')";
+    
+            try{
+                if(!empty($email) || !empty($password)){
+                    mysqli_query($conn, $sql);
+                    $result="You have registered successfully";
+                }else{
+                    $result="All fields are required";
+                }
+            }
+            catch(mysqli_sql_exception){
+                $result="there was an error with registration";
+            }
+        }
     ?>
+    <div id='flag' class="<?php echo $result?'show':''; ?>">
+        <?php echo $result; ?>
+    </div>
 </body>
 </html>
